@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Flipkart RAG</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Work+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">⌁</span>
+      <span class="brand-name">Flipkart<em>RAG</em></span>
+    </div>
+    <div class="topbar-status" id="dbStatus">
+      <span class="dot dot-idle"></span>
+      <span id="dbStatusText">0 products indexed</span>
+    </div>
+  </header>
+
+  <main class="layout">
+
+    <section class="panel panel-ingest">
+      <h1 class="panel-title">Add a product to learn from</h1>
+      <p class="panel-sub">Paste any flipkart.com link — a single product page, a search results page, or a category listing. We'll pull the real listing data straight off the page.</p>
+
+      <form id="scrapeForm" class="scrape-form">
+        <label for="urlInput" class="field-label">Flipkart link</label>
+        <input
+          id="urlInput"
+          type="url"
+          inputmode="url"
+          placeholder="https://www.flipkart.com/…/p/itm…  or  https://www.flipkart.com/search?q=laptop"
+          required
+        />
+        <div class="scrape-row">
+          <label for="limitInput" class="limit-label">
+            Max items
+            <input id="limitInput" type="number" min="1" max="30" value="8" />
+          </label>
+          <button type="submit" id="scrapeBtn" class="btn btn-primary">
+            <span class="btn-label">Scrape link</span>
+            <span class="btn-spinner" hidden></span>
+          </button>
+        </div>
+      </form>
+
+      <div id="scrapeMsg" class="msg" hidden></div>
+
+      <div class="kb-actions">
+        <button id="ingestBtn" class="btn btn-secondary" disabled>
+          <span class="btn-label">Rebuild knowledge base</span>
+          <span class="btn-spinner" hidden></span>
+        </button>
+        <span id="ingestMsg" class="inline-msg"></span>
+      </div>
+
+      <div class="product-list-wrap">
+        <h2 class="list-title">Scraped products <span id="productCount" class="count-pill">0</span></h2>
+        <ul id="productList" class="product-list">
+          <li class="empty-row">Nothing scraped yet — paste a link above to get started.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="panel panel-chat">
+      <h1 class="panel-title">Ask about what you've scraped</h1>
+      <p class="panel-sub">Questions are answered only from the products you've added and indexed — nothing is invented beyond that.</p>
+
+      <div id="chatLog" class="chat-log">
+        <div class="chat-empty" id="chatEmpty">
+          Scrape a product, rebuild the knowledge base, then ask things like
+          <em>&ldquo;which laptop has the most RAM?&rdquo;</em> or <em>&ldquo;what's the price of the Galaxy S25?&rdquo;</em>
+        </div>
+      </div>
+
+      <form id="askForm" class="ask-form">
+        <input
+          id="questionInput"
+          type="text"
+          placeholder="Ask a question about the scraped products…"
+          autocomplete="off"
+          required
+        />
+        <button type="submit" id="askBtn" class="btn btn-primary">
+          <span class="btn-label">Ask</span>
+          <span class="btn-spinner" hidden></span>
+        </button>
+      </form>
+    </section>
+
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
